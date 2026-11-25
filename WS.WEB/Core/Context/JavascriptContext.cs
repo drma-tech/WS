@@ -1,5 +1,5 @@
 ﻿using System.Text.Json.Serialization;
-using WS.Shared.Models;
+using WS.Common.Models;
 
 namespace WS.WEB.Core.Context
 {

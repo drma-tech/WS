@@ -1,5 +1,5 @@
 ﻿global using WS.API.Core;
-global using WS.Shared.Core;
-global using WS.Shared.Core.Helper;
-global using WS.Shared.Enums;
-global using WS.Shared.Models;
+global using WS.Common.Core;
+global using WS.Common.Core.Helper;
+global using WS.Common.Enums;
+global using WS.Common.Models;

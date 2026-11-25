@@ -94,9 +94,9 @@
         <MudGrid Spacing="@CssHelper.SpaceSmall">
             @foreach (var store in AppInfo.Stores)
             {
-                if (CurrentPlatform == WS.Shared.Enums.Platform.ios)
+                if (CurrentPlatform == WS.Common.Enums.Platform.ios)
                 {
-                    if (store.Platform == WS.Shared.Enums.Platform.play)
+                    if (store.Platform == WS.Common.Enums.Platform.play)
                     {
                         continue;
                     }
@@ -141,7 +141,7 @@
 <PageSectionComponent Title="More from DRMA Tech">
     <BodyFragment>
         <MudGrid Spacing="@CssHelper.SpaceSmall">
-            @foreach (var product in AppInfo.Products)
+            @foreach (var product in AppInfo.GetProducts())
             {
                 <MudItem xs="12" sm="6" md="4" lg="3">
                     <MudButton Variant="Variant.Filled" FullWidth="true" Href="@product.Url" Target="_blank" rel="noopener">

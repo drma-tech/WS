@@ -3,6 +3,8 @@
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 @inject IJSRuntime JsRuntime
+@inject ISnackbar Snackbar
+@inject ILogger<HeadLayout> Logger
 
 @if (_processing)
 {
@@ -48,7 +50,7 @@
             @Translations.Module.Help.MorefromDRMATech
         </MudText>
     </MudDrawerHeader>
-    @foreach (var product in AppInfo.Products)
+    @foreach (var product in AppInfo.GetProducts())
     {
         <MudDivider Style="flex-grow: unset;"></MudDivider>
         <div style="padding: 8px 16px 0px 16px; display: flex; align-items: center;">

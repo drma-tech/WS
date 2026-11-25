@@ -1,1 +1,0 @@
-﻿global using WS.Shared.Core.Helper;

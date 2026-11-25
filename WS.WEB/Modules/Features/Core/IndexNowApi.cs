@@ -1,4 +1,4 @@
-﻿using WS.Shared.Models;
+﻿using WS.Common.Models;
 using WS.WEB.Api.Core;
 
 namespace WS.WEB.Modules.Features.Core

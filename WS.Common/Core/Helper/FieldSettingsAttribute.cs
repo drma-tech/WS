@@ -1,0 +1,11 @@
+﻿namespace WS.Common.Core.Helper;
+
+[AttributeUsage(AttributeTargets.Field)]
+public class FieldSettingsAttribute(string name) : Attribute
+{
+    public string Name { get; set; } = name;
+    public string? Group { get; set; }
+    public string? Placeholder { get; set; }
+    public string? Description { get; set; }
+    public Type? ResourceType { get; set; }
+}

@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Components;
 using MudBlazor;
 using System.Xml.Linq;
-using WS.Shared.Models;
+using WS.Common.Models;
 
 namespace WS.WEB.Modules.Features
 {
