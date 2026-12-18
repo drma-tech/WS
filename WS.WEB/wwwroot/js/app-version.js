@@ -1,1 +1,1 @@
-window.appVersion = '2026.11.28'
+window.appVersion = '2026.12.18'

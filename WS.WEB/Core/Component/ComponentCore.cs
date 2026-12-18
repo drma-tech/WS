@@ -76,6 +76,53 @@ public abstract class ComponentCore<T> : ComponentBase, IDisposable where T : cl
         }
     }
 
+    protected static bool IsSafeExternalUrl(string? url)
+    {
+        return Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            && (string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase));
+    }
+
+    public async Task OpenExternalWebsite(string? url)
+    {
+        try
+        {
+            if (!IsSafeExternalUrl(url)) return;
+
+            var parameters = new DialogParameters<ExternalWebsitePopup>
+            {
+                { x => x.ExternalUrl, url! },
+            };
+
+            var dialog = await DialogService.ShowAsync<ExternalWebsitePopup>(
+                Translations.Notification.ExternalWebsiteTitle,
+                parameters,
+                PopupHelper.Options(MaxWidth.Small));
+
+            var result = await dialog.Result;
+
+            if (result?.Data is true)
+            {
+                var targetUrl = AddReferralParameter(url!);
+                await JsRuntime.Window().InvokeVoidAsync("open", Cts.Token, targetUrl, "_blank");
+            }
+        }
+        catch (Exception ex)
+        {
+            await ProcessException(ex);
+        }
+    }
+
+    private static string AddReferralParameter(string url)
+    {
+        var uri = new UriBuilder(url);
+        var query = uri.Query.TrimStart('?');
+        var referral = $"ref={Uri.EscapeDataString($"{AppInfo.Domain}.com")}";
+
+        uri.Query = string.IsNullOrEmpty(query) ? referral : $"{query}&{referral}";
+
+        return uri.Uri.ToString();
+    }
+
     #region notification module
 
     protected async Task ShowInfo(string message)

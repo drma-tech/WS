@@ -89,5 +89,7 @@ function isOpaqueScriptError(event) {
         ...(event.exception?.values ?? []).map(exception => exception.value),
     ];
 
-    return messages.some(message => message === "Script error.");
+    return messages.some(
+        message => typeof message === "string" && message.includes("Script error")
+    );
 }

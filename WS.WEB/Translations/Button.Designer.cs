@@ -70,6 +70,15 @@ namespace WS.WEB.Translations {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        internal static string Cancel {
+            get {
+                return ResourceManager.GetString("Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Clear cache.
         /// </summary>
         internal static string ClearCache {
@@ -84,6 +93,15 @@ namespace WS.WEB.Translations {
         internal static string Close {
             get {
                 return ResourceManager.GetString("Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Continue to website.
+        /// </summary>
+        internal static string ContinueWebsite {
+            get {
+                return ResourceManager.GetString("ContinueWebsite", resourceCulture);
             }
         }
         
@@ -124,7 +142,7 @@ namespace WS.WEB.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Cache.
+        ///   Looks up a localized string similar to Show cache.
         /// </summary>
         internal static string ShowCache {
             get {

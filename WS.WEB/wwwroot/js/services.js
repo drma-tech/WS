@@ -87,24 +87,52 @@ export const services = {
         if (window.appConfig?.isDev === true) return;
         if (window.appConfig?.blazorSupported !== true) return;
 
+        const container = document.getElementById(containerId);
+        if (!container || container.dataset.adObserverAttached === "true") return;
+
+        const loadAd = () => {
+            if (!container.isConnected || container.dataset.adRequested === "true") return;
+
+            try {
+                container.dataset.adRequested = "true";
+
+                const ins = document.createElement("ins");
+                ins.className = "adsbygoogle custom-ad";
+                ins.setAttribute("data-ad-client", adClient);
+                ins.setAttribute("data-ad-slot", adSlot);
+                ins.setAttribute("data-ad-format", "auto");
+                ins.setAttribute("data-full-width-responsive", "false");
+                container.appendChild(ins);
+
+                (window.adsbygoogle = window.adsbygoogle || []).push({});
+            } catch (error) {
+                delete container.dataset.adRequested;
+                window.Sentry?.captureException?.(error);
+                notification.showError(error.message);
+            }
+        };
+
+        if (!("IntersectionObserver" in window)) {
+            loadAd();
+            return;
+        }
+
         try {
-            const container = document.getElementById(containerId);
-            if (!container) return;
+            container.dataset.adObserverAttached = "true";
 
-            container.innerHTML = ""; // remove old ad
+            const observer = new IntersectionObserver((entries) => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    observer.disconnect();
+                    loadAd();
+                }
+            }, {
+                rootMargin: "300px 0px"
+            });
 
-            const ins = document.createElement("ins");
-            ins.className = "adsbygoogle custom-ad";
-            ins.setAttribute("data-ad-client", adClient);
-            ins.setAttribute("data-ad-slot", adSlot);
-            ins.setAttribute("data-ad-format", "auto");
-            ins.setAttribute('data-full-width-responsive', false);
-            container.appendChild(ins);
-
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
+            observer.observe(container);
         } catch (error) {
-            Sentry.captureException(error);
-            notification.showError(error.message);
+            window.Sentry?.captureException?.(error);
+            loadAd();
         }
     },
     initYandex(id) {

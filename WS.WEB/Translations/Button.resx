@@ -120,11 +120,17 @@
   <data name="Back" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
   <data name="ClearCache" xml:space="preserve">
     <value>Clear cache</value>
   </data>
   <data name="Close" xml:space="preserve">
     <value>Close</value>
+  </data>
+  <data name="ContinueWebsite" xml:space="preserve">
+    <value>Continue to website</value>
   </data>
   <data name="Follow" xml:space="preserve">
     <value>Follow</value>
@@ -139,6 +145,6 @@
     <value>Share</value>
   </data>
   <data name="ShowCache" xml:space="preserve">
-    <value>Show Cache</value>
+    <value>Show cache</value>
   </data>
 </root>

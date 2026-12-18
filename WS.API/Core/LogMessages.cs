@@ -7,10 +7,10 @@ namespace WS.API.Core
         [LoggerMessage(Level = LogLevel.Warning, Message = "{method} - Id {Id}, RequestCharge {RequestCharge}")]
         public static partial void RequestCharge(this ILogger logger, string method, string id, double requestCharge);
 
-        [LoggerMessage(Level = LogLevel.Warning, Message = "params:{Custom_Params}, version:{Custom_AppVersion}, ip:{Custom_Ip}")]
-        public static partial void Error(this ILogger logger, Exception? exception, string? custom_Params, string? custom_AppVersion, string? custom_Ip);
+        [LoggerMessage(Level = LogLevel.Error, Message = "params:{Custom_Params}, version:{Custom_AppVersion}")]
+        public static partial void Error(this ILogger logger, Exception? exception, string? custom_Params, string? custom_AppVersion);
 
-        [LoggerMessage(Level = LogLevel.Warning, Message = "message:{Custom_Message}, params:{Custom_Params}, version:{Custom_AppVersion}, ip:{Custom_Ip}")]
-        public static partial void Warning(this ILogger logger, string? custom_Message, string? custom_Params, string? custom_AppVersion, string? custom_Ip);
+        [LoggerMessage(Level = LogLevel.Warning, Message = "message:{Custom_Message}, params:{Custom_Params}, version:{Custom_AppVersion}")]
+        public static partial void Warning(this ILogger logger, string? custom_Message, string? custom_Params, string? custom_AppVersion);
     }
 }

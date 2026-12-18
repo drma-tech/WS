@@ -5,6 +5,10 @@ namespace WS.WEB.Core.Javascript
 {
     public abstract class JsModuleBase(IJSRuntime js, string path)
     {
+        private static readonly string[] IgnoredErrors = ["AbortError", "cancellation", "canceled"];
+
+        private static bool ShouldIgnore(Exception ex) => IgnoredErrors.Any(error => ex.Message.Contains(error, StringComparison.OrdinalIgnoreCase));
+
         protected async Task InvokeVoid(string identifier, CancellationToken cancellationToken, params object?[] args)
         {
             try
@@ -16,7 +20,7 @@ namespace WS.WEB.Core.Javascript
             {
                 // ignore
             }
-            catch (Exception ex) when (ex.Message.Contains("AbortError", StringComparison.OrdinalIgnoreCase))
+            catch (Exception ex) when (ShouldIgnore(ex))
             {
                 // ignore
             }
@@ -34,7 +38,7 @@ namespace WS.WEB.Core.Javascript
             {
                 return default!;
             }
-            catch (Exception ex) when (ex.Message.Contains("AbortError", StringComparison.OrdinalIgnoreCase))
+            catch (Exception ex) when (ShouldIgnore(ex))
             {
                 return default!;
             }

@@ -26,7 +26,7 @@ public class ExternalFunction(IHttpClientFactory factory)
 
         var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
 
-        return await req.CreateResponse(stream, TtlCache.OneDay, isPublic: true, cancellationToken);
+        return await req.CreateResponse(stream, TtlCache.OneDay, CacheMode.Public, cancellationToken);
     }
 
     [Function("ExternalIndexNow")]

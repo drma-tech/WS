@@ -18,10 +18,20 @@ public static class ApiHelper
 
             return await response.Content.ReadAsStringAsync(cancellationToken);
         }
+        else
+        {
+            var content = await response.Content.ReadAsStringAsync(cancellationToken);
+            if (content.Empty()) content = response.ReasonPhrase ?? "Unknown error";
 
-        var content = await response.Content.ReadAsStringAsync(cancellationToken);
-        if (content.Empty()) content = response.ReasonPhrase ?? "Unknown error";
-        throw new InvestigationException(content);
+            if (response.StatusCode is HttpStatusCode.UpgradeRequired or HttpStatusCode.Gone)
+            {
+                throw new NotificationException(content);
+            }
+            else
+            {
+                throw new InvestigationException(content);
+            }
+        }
     }
 
     public static async Task<T?> GetJsonFromApi<T>(this HttpClient httpClient, string uri, CancellationToken cancellationToken)
@@ -45,9 +55,19 @@ public static class ApiHelper
                 throw new InvalidDataException("invalid json", ex.InnerException ?? ex);
             }
         }
+        else
+        {
+            var content = await response.Content.ReadAsStringAsync(cancellationToken);
+            if (content.Empty()) content = response.ReasonPhrase ?? "Unknown error";
 
-        var content = await response.Content.ReadAsStringAsync(cancellationToken);
-        if (content.Empty()) content = response.ReasonPhrase ?? "Unknown error";
-        throw new InvestigationException(content);
+            if (response.StatusCode is HttpStatusCode.UpgradeRequired or HttpStatusCode.Gone)
+            {
+                throw new NotificationException(content);
+            }
+            else
+            {
+                throw new InvestigationException(content);
+            }
+        }
     }
 }

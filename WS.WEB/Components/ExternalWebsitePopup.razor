@@ -1,0 +1,20 @@
+﻿@inherits ComponentCore<ExternalWebsitePopup>
+
+<MudDialog Style="width: 100%;">
+    <DialogContent>
+        <div style="text-align:left; line-height:1.5; font-size:14px;">
+            <p>@Translations.Notification.ExternalWebsiteMessage.CustomFormat(AppInfo.Title)</p>
+            <div style="background-color:#f5f5f5; padding:8px; border-radius:6px; word-break:break-word; color:black; font-family:monospace; font-size:13px; margin:8px 0;">
+                @ExternalUrl
+            </div>
+        </div>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">
+            @Translations.Button.Cancel
+        </MudButton>
+        <MudButton OnClick="Continue" Color="Color.Primary">
+            @Translations.Button.ContinueWebsite
+        </MudButton>
+    </DialogActions>
+</MudDialog>
